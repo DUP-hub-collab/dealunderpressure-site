@@ -150,7 +150,7 @@ $('dsf').addEventListener('submit',function(e){
 e.preventDefault();
 var units=v('units'),listed=v('listed'),market=v('market'),col=v('collected'),occ=v('occ')/100,tax=v('taxes')/12,opex=v('opex'),debt=v('debt'),loan=$('loan').value,res=v('reserves');
 if(!listed||listed<=0){return;}
-var L=[];
+var L=[];var SF=(units===1);var B=SF?'home':'building';
 // M: listing rent vs market
 var over=(listed-market)/Math.max(market,1);
 var m=lin(over,0,0.15);
@@ -158,16 +158,16 @@ L.push({k:'M',n:'Market rent ceiling',s:m,line:over>0.005?('Listing rent is '+Ma
 // A: taxes at 2x
 var noi2=listed*occ-opex-tax*2;var dscr2=debt>0?noi2/debt:(noi2>0?2:0);
 var a=lin(dscr2,1.2,0.9);
-L.push({k:'A',n:'Assessed taxes & insurance',s:a,line:'If taxes and insurance double, the building covers its mortgage '+(debt>0?dscr2.toFixed(2)+' times over.':(noi2>0?'with room to spare.':'— it doesn\'t cover expenses.')),ask:'What will the tax bill be after the sale is reassessed?'});
+L.push({k:'A',n:'Assessed taxes & insurance',s:a,line:'If taxes and insurance double, the '+B+' covers its mortgage '+(debt>0?dscr2.toFixed(2)+' times over.':(noi2>0?'with room to spare.':'— it doesn\'t cover expenses.')),ask:'What will the tax bill be after the sale is reassessed?'});
 // R: collections
 var r,rl;
 if(col===null){r=0.25;rl='You don\'t know real collections yet. That\'s the most common blind spot.';}
 else{var cr=col/listed;r=lin(cr,0.97,0.75);rl='Collected rent is '+Math.round(cr*100)+'% of listed rent.';}
-L.push({k:'R',n:'Real collections',s:r,line:rl,ask:'What did this building actually deposit each month for the last 12 months?'});
+L.push({k:'R',n:'Real collections',s:r,line:rl,ask:'What did this '+B+' actually deposit each month for the last 12 months?'});
 // G: break-even occupancy
 var be=(opex+tax+debt)/listed;
 var g=lin(be,0.70,0.95);
-L.push({k:'G',n:'Gaps in occupancy',s:g,line:'The building has to be '+Math.round(be*100)+'% full just to break even. You\'re assuming '+Math.round(occ*100)+'%.',ask:'Does the deal survive half full for 6 months?'});
+L.push({k:'G',n:'Gaps in occupancy',s:g,line:SF?('The home has to be rented '+Math.round(be*100)+'% of the year just to break even. You\'re assuming '+Math.round(occ*100)+'%.'):('The building has to be '+Math.round(be*100)+'% full just to break even. You\'re assuming '+Math.round(occ*100)+'%.'),ask:SF?'Could you carry it empty for 3 months?':'Does the deal survive half full for 6 months?'});
 // I: financing
 var base={fixed:1,cash:1,arm:0.5,balloon:0.25}[loan];
 var noi=listed*occ-opex-tax;var dscr=debt>0?noi/debt:2;
@@ -176,7 +176,7 @@ L.push({k:'I',n:'Interest & financing',s:i,line:(loan==='cash'?'No loan.':'Incom
 // N: reserves
 var months=res/Math.max(opex+tax+debt,1);
 var n=lin(months,6,0);
-L.push({k:'N',n:'Necessary reserves',s:n,line:'Reserves cover about '+months.toFixed(1)+' months of all bills with no rent coming in.',ask:'How many months could you carry this building empty?'});
+L.push({k:'N',n:'Necessary reserves',s:n,line:'Reserves cover about '+months.toFixed(1)+' months of all bills with no rent coming in.',ask:'How many months could you carry this '+B+' empty?'});
 var score=Math.round(L.reduce(function(t,x){return t+x.s;},0)/6*100);
 var tiers=[[80,'Built to hold','This deal holds up under pressure on most numbers. Verify the weak spots below anyway.'],[60,'Solid, with gaps','A workable deal with one or two numbers that could hurt you. Answer the questions below before you offer.'],[40,'Under pressure','Several numbers are thin. This is the kind of deal that looks fine on paper and gets tight fast.'],[0,'Fragile','As entered, this deal breaks if one thing goes wrong. Don\'t offer until the weak spots are fixed or priced in.']];
 var t=tiers.find(function(x){return score>=x[0];});
