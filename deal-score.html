@@ -130,7 +130,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <h2 style="margin: 0; font-size: 24px; font-weight: 800">Want to know what each number is really telling you?</h2>
 <p style="margin: 0; color: #DDD6C6">The free guide walks through the 8 truths I learned the hard way on my 10-unit: about $30,000 in lost rents and late fees. Each truth ends with the question to ask about your deal.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a class="btn" href="https://dealunderpressure.beehiiv.com?utm_source=dealunderpressure.com&utm_medium=website&utm_campaign=site&utm_content=dealscore-get-the-free-guide" data-cta="dealscore-get-the-free-guide" data-dest="freeguide">Send me the free guide</a>
+<div id="signup" style="width: 100%; max-width: 540px" data-cta="dealscore-embed-form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b11ebe06-7ee5-45c9-943e-1b10061720ed"></script></div>
 <a href="framework.html?utm_source=dealunderpressure.com&utm_medium=website&utm_campaign=site&utm_content=dealscore-framework" data-cta="dealscore-framework" data-dest="framework" style="font-size: 16px">Run the full numbers with the MARGIN Calculator</a>
 </div>
 </div>
@@ -223,5 +223,6 @@ $('again').addEventListener('click',function(){$('result').hidden=true;$('dsf').
 $('share').addEventListener('click',function(){var u='https://dealunderpressure.com/deal-score.html?utm_source=share&utm_medium=referral&utm_campaign=dealscore';try{navigator.clipboard.writeText(u).then(function(){$('copied').textContent='Link copied.';});}catch(err){$('copied').textContent=u;}try{gtag('event','deal_score_share');}catch(err){}});
 })();
 </script>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
