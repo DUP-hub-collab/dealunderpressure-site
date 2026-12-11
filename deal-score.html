@@ -209,7 +209,7 @@ $('another').addEventListener('click',()=>{clearForm();$('analyze').scrollIntoVi
 $('newDeal').addEventListener('click',()=>{clearForm();});
 $('dealList').addEventListener('click',async e=>{const id=e.target.getAttribute('data-open');if(!id)return;const r=await api('/api/deal?id='+encodeURIComponent(id));if(r.inputs){$('label').value=r.label;F.forEach(k=>$(k).value=r.inputs[k]==null?'':r.inputs[k]);$('loan').value=r.inputs.loan;setEdit(r.id);$('result').classList.add('hide');$('analyze').scrollIntoView({behavior:'smooth'});}});
 $('addLic').addEventListener('click',async()=>{const r=await api('/api/redeem',{license_key:$('lic').value});if(r.account){acct=r.account;paint();}msg($('licMsg'),r.ok?'Added. You\'re all set.':(r.error||'Something went wrong.'),r.ok);});
-function buyLinks(){document.querySelectorAll('.buy').forEach(a=>{a.href='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+(acct?'?email='+encodeURIComponent(acct.email):'');});}buyLinks();
+function buyLinks(){document.querySelectorAll('.buy').forEach(a=>{const h='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+(acct?'?email='+encodeURIComponent(acct.email):'');if(a.getAttribute('href')===h)return;const b=a.cloneNode(true);b.querySelectorAll('.logo-full').forEach(x=>x.remove());b.href=h;a.replaceWith(b);});}buyLinks();
 refresh();paint();
 }
 </script>
