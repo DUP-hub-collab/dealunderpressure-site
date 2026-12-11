@@ -84,7 +84,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <!-- Saved properties -->
 <section id="mine" class="hide" style="margin-top:28px;max-width:640px">
 <h2 style="font-size:20px">Your properties</h2>
-<p style="margin:0 0 10px;color:var(--mute);font-size:15px">Open one to change its numbers. Re-running the same property is free.</p>
+<p style="margin:0 0 10px;color:var(--mute);font-size:15px">Open one to change its numbers. You can re-run a saved property free up to 5 times within 7 days of first analyzing it.</p>
 <ul id="dealList" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"></ul>
 </section>
 
@@ -182,7 +182,7 @@ function paint(){
   $('trialTitle').textContent=acct.lifetime?'Your Deal Score access':(acct.free_left>0?'Your Free Trial':'Your Deal Score access');
 }
 async function refresh(){if(!token){acct=null;paint();return;}const r=await api('/api/me');if(r.account){acct=r.account;paint();renderDeals(r.deals||[]);}}
-function renderDeals(d){$('dealList').innerHTML=d.length?d.map(x=>'<li class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>'+esc(x.label)+'</b> · '+esc(x.units)+' units · score '+esc(x.score)+'</span><button class="btn2" data-open="'+esc(x.id)+'" type="button">Open</button></li>').join(''):'<li style="color:#6B6455">None yet.</li>';}
+function renderDeals(d){$('dealList').innerHTML=d.length?d.map(x=>'<li class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>'+esc(x.label)+'</b> · '+esc(x.units)+' units · score '+esc(x.score)+(acct&&!acct.lifetime&&x.reruns_left!=null?' · '+(x.reruns_left>0?x.reruns_left+' free re-run'+(x.reruns_left===1?'':'s')+' left':'no free re-runs left'):'')+'</span><button class="btn2" data-open="'+esc(x.id)+'" type="button">Open</button></li>').join(''):'<li style="color:#6B6455">None yet.</li>';}
 function logout(silent){if(token&&!silent)api('/api/logout',{});token=null;store.set('ds_token',null);acct=null;dealId=null;email='';
   ['em','code'].forEach(i=>{if($(i))$(i).value='';});if($('codeTo'))$('codeTo').textContent='';msg($('loginMsg'),'');$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');
   if($('result'))$('result').classList.add('hide');if($('dealList'))$('dealList').innerHTML='';document.querySelectorAll('#analyze input').forEach(x=>{x.value='';});paint();}
@@ -195,7 +195,8 @@ $('verify').addEventListener('click',async()=>{const r=await api('/api/auth/veri
 $('resend').addEventListener('click',()=>{$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');});
 $('logout').addEventListener('click',()=>logout(false));
 const F=['units','listed','market','collected','occ','taxes','opex','debt','reserves'];
-function setEdit(id){dealId=id;$('editNote').classList.toggle('hide',!id);$('newDeal').classList.toggle('hide',!id);$('formTitle').textContent=id?'Change this property':'Analyze a property';}
+function rerunText(n){return acct&&acct.lifetime?'':(n>0?n+' free re-run'+(n===1?'':'s')+' left on this property.':'No free re-runs left on this property. Running it again uses an analysis.');}
+function setEdit(id,left){dealId=id;if(id)$('editNote').textContent='Editing a saved property. '+(acct&&acct.lifetime?'Lifetime access: re-runs are unlimited.':rerunText(left==null?5:left));$('editNote').classList.toggle('hide',!id);$('newDeal').classList.toggle('hide',!id);$('formTitle').textContent=id?'Change this property':'Analyze a property';}
 $('dsf').addEventListener('submit',async e=>{e.preventDefault();
   const inputs={};F.forEach(k=>inputs[k]=$(k).value===''?null:Number($(k).value));inputs.loan=$('loan').value;
   if(inputs.loan==='cash'&&inputs.debt>0){msg($('runMsg'),'You picked No loan (cash). Enter 0 for the mortgage, or pick your loan type.');return;}
@@ -203,17 +204,17 @@ $('dsf').addEventListener('submit',async e=>{e.preventDefault();
   if(r.account){acct=r.account;paint();}
   if(r.status===402){msg($('runMsg'),'You have no analyses left. Choose a package below, then run it again. Your numbers are still here.');$('packages').scrollIntoView({behavior:'smooth'});return;}
   if(r.error){msg($('runMsg'),r.error);return;}
-  msg($('runMsg'),'');setEdit(r.deal_id);showResult(r);refresh();});
+  msg($('runMsg'),'');setEdit(r.deal_id,r.reruns_left);showResult(r);refresh();});
 function showResult(r){const s=r.score;$('resLabel').textContent=$('label').value;$('score').textContent=s;
   const t=s>=80?['Built to hold','#7FAF68']:s>=60?['Solid, with gaps','#C9A24A']:s>=40?['Under pressure','#D08A2E']:['Fragile','#D2604A'];$('tier').textContent=t[0];$('tier').style.color=t[1];
-  $('charged').textContent={free:'Used 1 free analysis.',credit:'Used 1 paid analysis.',lifetime:'Lifetime access.',none:'Same property re-run. No analysis used.'}[r.charged]||'';
+  $('charged').textContent={free:'Used 1 free analysis.',credit:'Used 1 paid analysis.',lifetime:'Lifetime access.',none:'Same property re-run. No analysis used.'}[r.charged]||'';if(r.charged==='none'&&r.reruns_left!=null&&!(acct&&acct.lifetime))$('charged').textContent+=' '+rerunText(r.reruns_left);
   $('weak').innerHTML=r.letters.slice().sort((a,b)=>a.s-b.s).slice(0,3).map(x=>'<li><strong>'+esc(x.k)+' — '+esc(x.n)+':</strong> '+esc(x.line)+' <span style="color:#8A6A1F">Ask: '+esc(x.ask)+'</span></li>').join('');
   $('result').classList.remove('hide');$('needle').style.transform='rotate(-90deg)';$('result').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('needle').style.transform='rotate('+(s*1.8-90)+'deg)';},400);}
 $('editThis').addEventListener('click',()=>{$('analyze').scrollIntoView({behavior:'smooth'});});
 function clearForm(){$('dsf').reset();setEdit(null);$('result').classList.add('hide');}
 $('another').addEventListener('click',()=>{clearForm();$('analyze').scrollIntoView({behavior:'smooth'});});
 $('newDeal').addEventListener('click',()=>{clearForm();});
-$('dealList').addEventListener('click',async e=>{const id=e.target.getAttribute('data-open');if(!id)return;const r=await api('/api/deal?id='+encodeURIComponent(id));if(r.inputs){$('label').value=r.label;F.forEach(k=>$(k).value=r.inputs[k]==null?'':r.inputs[k]);$('loan').value=r.inputs.loan;setEdit(r.id);$('result').classList.add('hide');$('analyze').scrollIntoView({behavior:'smooth'});}});
+$('dealList').addEventListener('click',async e=>{const id=e.target.getAttribute('data-open');if(!id)return;const r=await api('/api/deal?id='+encodeURIComponent(id));if(r.inputs){$('label').value=r.label;F.forEach(k=>$(k).value=r.inputs[k]==null?'':r.inputs[k]);$('loan').value=r.inputs.loan;setEdit(r.id,r.reruns_left);$('result').classList.add('hide');$('analyze').scrollIntoView({behavior:'smooth'});}});
 $('addLic').addEventListener('click',async()=>{const r=await api('/api/redeem',{license_key:$('lic').value});if(r.account){acct=r.account;paint();}msg($('licMsg'),r.ok?'Added. You\'re all set.':(r.error||'Something went wrong.'),r.ok);});
 function buyLinks(){document.querySelectorAll('.buy').forEach(a=>{a.href='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+'?wanted=true'+(acct?'&email='+encodeURIComponent(acct.email):'');});}buyLinks();
 refresh();paint();
