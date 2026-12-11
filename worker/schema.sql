@@ -1,4 +1,3 @@
--- Deal Score accounts (Cloudflare D1 "dealscore")
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL UNIQUE,
