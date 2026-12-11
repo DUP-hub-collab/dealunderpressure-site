@@ -165,6 +165,8 @@ function paint(){
   $('left').textContent=acct.free_left;[...$('prog').children].forEach((b,i)=>b.classList.toggle('used',i>=acct.free_left));
   const paid=acct.lifetime?'Lifetime access: unlimited analyses.':(acct.credits>0?acct.credits+' paid '+(acct.credits===1?'analysis':'analyses')+' available.':'');
   $('paidLine').textContent=paid;$('paidLine').classList.toggle('hide',!paid);
+  const showTrial=!acct.lifetime&&(acct.free_left>0||acct.credits===0);
+  $('trialLine').classList.toggle('hide',!showTrial);$('prog').classList.toggle('hide',!showTrial);
   const out=!acct.lifetime&&acct.free_left===0&&acct.credits===0;
   $('outMsg').classList.toggle('hide',!out);$('goAnalyze').classList.toggle('hide',out);
   $('trialTitle').textContent=acct.lifetime?'Your Deal Score access':(acct.free_left>0?'Your Free Trial':'Your Deal Score access');
