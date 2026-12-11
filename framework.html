@@ -27,7 +27,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; background: #0B0B0B; color: #F5F2EB; width: 100%; line-height: 1.55">
 
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,11,11,0.94); border-bottom: 1px solid #262218">
+<style>.site-hdr{position:sticky;top:0;z-index:10}@media (max-width:720px){.site-hdr{position:static}}</style>
+<header class="site-hdr" style="background: rgba(11,11,11,0.94); border-bottom: 1px solid #262218">
 <nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F5F2EB">
 <img src="images/logo.png" alt="Deal Under Pressure logo" width="52" height="52" style="width: 52px; height: 52px; border-radius: 4px">
@@ -148,6 +149,11 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #262218; padding-bottom: 24px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 700">Is this only for first-time investors?</h3>
 <p style="margin: 0; font-size: 17px; color: #BDB39A">No. MARGIN works on a duplex or a 40-unit. Experienced investors use it as a pressure test before they make an offer.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #262218; padding-bottom: 24px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">When should I use it?</h3>
+<p style="margin: 0; font-size: 17px; color: #BDB39A">Before you make an offer. Start with the free Deal Score to see which numbers are weak, then use the Framework and the MARGIN Calculator to work out what those numbers mean for the price: the deal works, renegotiate, or walk.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #262218; padding-bottom: 24px">

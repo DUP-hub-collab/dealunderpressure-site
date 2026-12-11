@@ -13,7 +13,10 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Deal Under Pressure","url":"https://dealunderpressure.com/","logo":"https://dealunderpressure.com/images/logo.png","founder":{"@type":"Person","name":"Jerry Myers"},"sameAs":["https://www.facebook.com/profile.php?id=61588807375400","https://dealunderpressure.beehiiv.com","https://dealunderpressure.gumroad.com"]}</script>
-<style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+<style>html{scroll-behavior:smooth}img{max-width:100%}
+.site-hdr{position:sticky;top:0;z-index:10}
+section[id]{scroll-margin-top:96px}
+@media (max-width:720px){.site-hdr{position:static}.site-hdr nav{padding:10px 16px!important;gap:8px 16px!important}.site-hdr .brand img{width:40px!important;height:40px!important}.site-hdr .brand span{font-size:12px!important}.site-hdr .nl{font-size:14px!important;gap:6px 16px!important}.site-hdr .hdr-cta{display:none!important}section[id]{scroll-margin-top:16px}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <style>
@@ -28,19 +31,19 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; background: #0B0B0B; color: #F5F2EB; width: 100%; line-height: 1.55">
 
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,11,11,0.94); border-bottom: 1px solid #262218">
+<header class="site-hdr" style="background: rgba(11,11,11,0.94); border-bottom: 1px solid #262218">
 <nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F5F2EB">
+<a href="#top" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F5F2EB">
 <img src="images/logo.png" alt="Deal Under Pressure logo" width="52" height="52" style="width: 52px; height: 52px; border-radius: 4px">
 <span style="font-weight: 800; letter-spacing: 0.14em; font-size: 14px">DEAL UNDER PRESSURE</span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px">
+<div class="nl" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px">
+<a href="#guide" style="color: #BDB39A; text-decoration: none">Free guide</a>
+<a href="#framework" style="color: #BDB39A; text-decoration: none">The Framework</a>
 <a href="#margin" style="color: #BDB39A; text-decoration: none">MARGIN</a>
 <a href="deal-score.html" data-cta="home-nav-deal-score" data-dest="dealscore" style="color: #BDB39A; text-decoration: none">Deal Score</a>
-<a href="free-guide.html" style="color: #BDB39A; text-decoration: none">Free guide</a>
-<a href="framework.html" style="color: #BDB39A; text-decoration: none">The Framework</a>
 <a href="#about" style="color: #BDB39A; text-decoration: none">About</a>
-<a href="free-guide.html#signup" data-cta="home-freeguide-get-the-free-guide" data-dest="freeguide" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; padding: 11px 18px; border-radius: 4px; text-decoration: none">Get the free guide</a>
+<a href="free-guide.html#signup" data-cta="home-freeguide-get-the-free-guide" data-dest="freeguide" class="hdr-cta" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; padding: 11px 18px; border-radius: 4px; text-decoration: none">Get the free guide</a>
 </div>
 </nav>
 </header>
@@ -54,7 +57,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <p style="margin: 0; font-size: 20px; color: #DDD6C6; max-width: 600px">The framework I wish I'd run before I bought my 10-unit building. Test the numbers that break deals, before you sign.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
 <a href="free-guide.html#signup" data-cta="home-freeguide-get-the-free-guide-2" data-dest="freeguide" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Get the free guide</a>
-<a href="https://dealunderpressure.gumroad.com/l/framework/FOUNDER?utm_source=dealunderpressure.com&utm_medium=website&utm_campaign=site&utm_content=home-framework-the-complete-framework-19" data-cta="home-framework-the-complete-framework-19" data-dest="framework" style="border: 1.5px solid #C9A24A; color: #F5F2EB; font-weight: 600; font-size: 17px; padding: 15px 24px; border-radius: 4px; text-decoration: none">The Complete Framework, $19</a>
+<a href="deal-score.html" data-cta="home-hero-deal-score" data-dest="dealscore" style="align-self: center; color: #F5F2EB; font-weight: 600; font-size: 17px; text-decoration: underline; text-decoration-color: #C9A24A; text-underline-offset: 4px">Looking at a deal now? Get your free Deal Score</a>
 </div>
 </div>
 </div>
@@ -70,6 +73,70 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <span style="font-size: clamp(34px, 4.6vw, 52px); font-weight: 800; color: #C9A24A; letter-spacing: -0.02em">$4,000</span>
 </p>
 <p style="margin: 0; font-size: 17px; color: #BDB39A; max-width: 420px">A month on my 10-unit, on a good month. That gap is what this whole site is about.</p>
+</div>
+</section>
+
+
+<section id="guide" style="background: #F5F2EB; color: #141310">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 300px; display: flex; justify-content: center">
+<img src="images/free-guide-cover.jpg" alt="Cover of the free guide, 8 Truths That Can Keep Your Rental Property Deal From Falling Apart" style="width: 100%; max-width: 340px; height: auto; border-radius: 4px; box-shadow: 0 24px 60px rgba(0,0,0,0.28)">
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #8A6A1F">FREE DOWNLOAD</p>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em">8 Truths That Can Keep Your Rental Property Deal From Falling Apart</h2>
+<p style="margin: 0; font-size: 18px; color: #4A4537">Learn from my firsthand experience owning a 10-unit apartment building and discover costly mistakes you can avoid before purchasing your next rental property.</p>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; color: #2B2820; display: flex; flex-direction: column; gap: 8px">
+<li>Why your tax bill won't stay where it is (mine went from $2,345 to $6,350)</li>
+<li>The gap between projected rent and what actually hits your account</li>
+<li>The one lease question to ask before tenant behavior becomes the problem</li>
+</ul>
+<h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 800">How to get your free copy</h3>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; color: #2B2820; display: flex; flex-direction: column; gap: 6px">
+<li>Click the button below and enter your email on the next page.</li>
+<li>Look for an email from Deal Under Pressure titled "Your copy of 8 Truths is inside." It's sent right after you sign up.</li>
+<li>Don't see it in a few minutes? Check your Promotions or Spam folder.</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 6px">
+<a href="free-guide.html#signup" data-cta="home-freeguide-send-me-the-free-guide" data-dest="freeguide" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Send me my free guide</a>
+<span style="font-size: 14px; color: #5E5848">No payment required. Unsubscribe anytime.</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="framework" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px; box-sizing: border-box">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em">The free guide shows you where deals break. The Framework shows you what to do about it.</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #DDD6C6">
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Every MARGIN formula, including break-even occupancy and DSCR</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>A worked 8-unit deal that looks fine on paper and loses money at 75% occupancy</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>The lease clauses I wish I had from day one</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>The MARGIN Calculator spreadsheet: works, renegotiate, or walk</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Real numbers from a real 10-unit building, not a textbook example</span></li>
+
+</ul>
+<p style="margin: 0; font-size: 17px; color: #BDB39A">Use it when the free guide or the Deal Score has flagged a weak number and you need to know what it means for the price. It works on a duplex or a 40-unit, whether it's your first rental or your fifteenth.</p>
+</div>
+<div style="flex: 1 1 300px; display: flex; justify-content: center">
+<img src="images/framework-cover.jpg" alt="Cover of Deal Under Pressure: The Complete Framework" style="width: 100%; max-width: 360px; height: auto; border-radius: 4px; box-shadow: 0 24px 70px rgba(0,0,0,0.6); border: 1px solid #2A261B">
+</div>
+</section>
+
+<section aria-label="Get the Complete Framework" style="background: #000; border-top: 1px solid #262218; border-bottom: 1px solid #262218">
+<div style="max-width: 900px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em; color: #FFFFFF">Ready to analyze your next rental property?</h2>
+<p style="margin: 0; font-size: 18px; color: #DDD6C6; max-width: 640px">Use the Complete Framework to evaluate the numbers, identify financial risks and determine whether to move forward, renegotiate or walk away.</p>
+<span style="font-size: 56px; font-weight: 800; line-height: 1; color: #C9A24A">$19</span>
+<span style="font-size: 16px; color: #BDB39A">Founding price for the first 100 copies. Regular price $27.</span>
+<a href="https://dealunderpressure.gumroad.com/l/framework/FOUNDER?utm_source=dealunderpressure.com&utm_medium=website&utm_campaign=site&utm_content=home-framework-get-the-complete-framework" data-cta="home-framework-get-the-complete-framework" data-dest="framework" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 18px; padding: 17px 30px; border-radius: 4px; text-decoration: none">Get the Complete Framework for $19</a>
+<span style="font-size: 15px; color: #BDB39A; max-width: 620px">Checkout is through Gumroad. You get a download link on screen and by email right away: the 25-page PDF and the MARGIN Calculator spreadsheet (opens in Excel, Google Sheets or Numbers).</span>
+<a href="framework.html" style="font-size: 15px; color: #C9A24A">See what's inside first</a>
 </div>
 </section>
 
@@ -93,7 +160,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 </li>
 <li style="display: grid; grid-template-columns: clamp(64px, 11vw, 120px) 1fr; align-items: center; gap: 8px 28px; padding: 18px 0; border-top: 1px solid #2A261B">
 <span aria-hidden="true" style="font-size: clamp(64px, 10vw, 112px); font-weight: 800; line-height: 0.9; color: #C9A24A; letter-spacing: -0.03em">G</span>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Gaps in occupancy</h3><p style="margin: 0; font-size: 17px; color: #BDB39A">Run it at 85%, 75% and 50%. Mine hit 50%.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Gaps in occupancy</h3><p style="margin: 0; font-size: 17px; color: #BDB39A">Run it at 85%, 75% and 50%. My occupancy fell to 50%.</p></div>
 </li>
 <li style="display: grid; grid-template-columns: clamp(64px, 11vw, 120px) 1fr; align-items: center; gap: 8px 28px; padding: 18px 0; border-top: 1px solid #2A261B">
 <span aria-hidden="true" style="font-size: clamp(64px, 10vw, 112px); font-weight: 800; line-height: 0.9; color: #C9A24A; letter-spacing: -0.03em">I</span>
@@ -104,59 +171,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Necessary reserves</h3><p style="margin: 0; font-size: 17px; color: #BDB39A">Six months of costs in the bank before you close.</p></div>
 </li>
 </ol>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 40px">
-<a href="deal-score.html" data-cta="home-margin-deal-score" data-dest="dealscore" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Score your deal on all six</a>
-<span style="font-size: 15px; color: #BDB39A">Free. 9 numbers, 2 minutes, a score out of 100.</span>
+<div style="max-width: 760px; margin-top: 44px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 800">Check your deal on all six with the free MARGIN Deal Score</h3>
+<p style="margin: 0; font-size: 17px; color: #BDB39A">The Deal Score runs a deal you're looking at through these six checks. Enter 9 numbers plus your loan type, and you get a score out of 100, the three numbers most likely to break the deal, and the question to ask the seller about each one. Use it before you make an offer.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 4px">
+<a href="deal-score.html" data-cta="home-margin-deal-score" data-dest="dealscore" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Get your free Deal Score</a>
+<span style="font-size: 15px; color: #BDB39A">Free. About 2 minutes. Your numbers stay in your browser.</span>
 </div>
-</section>
-
-<section id="guide" style="background: #F5F2EB; color: #141310">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 300px; display: flex; justify-content: center">
-<img src="images/free-guide-cover.jpg" alt="Cover of the free guide, 8 Truths That Can Keep Your Rental Property Deal From Falling Apart" style="width: 100%; max-width: 340px; height: auto; border-radius: 4px; box-shadow: 0 24px 60px rgba(0,0,0,0.28)">
-</div>
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em">8 Truths That Can Keep Your Rental Property Deal From Falling Apart</h2>
-<p style="margin: 0; font-size: 18px; color: #4A4537">Every truth ends with one question. If you can't answer it about your deal, that's where your deal breaks.</p>
-<ul style="margin: 0; padding-left: 22px; font-size: 17px; color: #2B2820; display: flex; flex-direction: column; gap: 8px">
-<li>Why your tax bill won't stay where it is (mine went from $2,345 to $6,350)</li>
-<li>The gap between projected rent and what actually hits your account</li>
-<li>The one lease question to ask before tenant behavior becomes the problem</li>
-</ul>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 6px">
-<a href="free-guide.html#signup" data-cta="home-freeguide-send-me-the-free-guide" data-dest="freeguide" style="background: #0B0B0B; color: #F5F2EB; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Send me the free guide</a>
-<span style="font-size: 14px; color: #5E5848">Free. Unsubscribe anytime.</span>
-</div>
-</div>
-</div>
-</section>
-
-<section id="framework" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px; box-sizing: border-box">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em">The free guide shows you where deals break. The Framework shows you what to do about it.</h2>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #DDD6C6">
-
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Every MARGIN formula, including break-even occupancy and DSCR</span></li>
-
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>A worked 8-unit deal that looks fine on paper and loses money at 75% occupancy</span></li>
-
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>The lease clauses I wish I had from day one</span></li>
-
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>The MARGIN Calculator spreadsheet: works, renegotiate, or walk</span></li>
-
-<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 10.5 L8.2 14.5 L16 6" fill="none" stroke="#C9A24A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Real numbers from a real 10-unit building, not a textbook example</span></li>
-
-</ul>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding-top: 4px">
-<span style="font-size: 40px; font-weight: 800; color: #C9A24A">$19</span>
-<span style="font-size: 16px; color: #BDB39A">founding price for the first 100 copies, then $27. Instant PDF download.</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="https://dealunderpressure.gumroad.com/l/framework/FOUNDER?utm_source=dealunderpressure.com&utm_medium=website&utm_campaign=site&utm_content=home-framework-get-the-complete-framework" data-cta="home-framework-get-the-complete-framework" data-dest="framework" style="background: #C9A24A; color: #0B0B0B; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 4px; text-decoration: none">Get the Complete Framework</a>
-</div>
-</div>
-<div style="flex: 1 1 300px; display: flex; justify-content: center">
-<img src="images/framework-cover.jpg" alt="Cover of Deal Under Pressure: The Complete Framework" style="width: 100%; max-width: 360px; height: auto; border-radius: 4px; box-shadow: 0 24px 70px rgba(0,0,0,0.6); border: 1px solid #2A261B">
 </div>
 </section>
 
@@ -175,14 +196,14 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 </section>
 
 <section aria-label="Scripture" style="max-width: 900px; margin: 0 auto; padding: 96px 24px; text-align: center; box-sizing: border-box">
-<p style="margin: 0 0 18px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; color: #F5F2EB">“For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?”</p>
-<p style="margin: 0; color: #C9A24A; font-weight: 600; font-size: 16px">Luke 14:28</p>
+<p style="margin: 0 0 18px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; color: #F5F2EB">“Suppose one of you wants to build a tower. Won’t you first sit down and estimate the cost to see if you have enough money to complete it?”</p>
+<p style="margin: 0; color: #C9A24A; font-weight: 600; font-size: 16px">Luke 14:28 (NIV)</p>
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto 96px; padding: 0 24px; box-sizing: border-box">
 <div style="background: #141310; border: 1px solid #2A261B; border-radius: 8px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 800">Can analyze a deal? Next is finding, funding and scaling them.</h2>
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 800">Can you analyze a deal? Next is finding, funding and scaling them.</h2>
 <p style="margin: 0; font-size: 17px; color: #BDB39A">That's where I point people to Real Deal Network, where I went to level up after I stabilized my building.</p>
 <p style="margin: 4px 0 0; font-size: 13px; color: #8F8770">Deal Under Pressure is an independent educational resource. I may earn compensation through my affiliate relationship with Real Deal Network.</p>
 </div>
@@ -196,6 +217,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <img src="images/logo.png" alt="Deal Under Pressure logo" width="96" height="96" style="width: 96px; height: 96px; margin-bottom: 6px">
 <span style="font-weight: 800; letter-spacing: 0.14em; color: #F5F2EB">DEAL UNDER PRESSURE</span>
 <span>© 2026 Deal Under Pressure. For education only, not legal, tax or financial advice. Run your own numbers and talk to a professional before you buy.</span>
+<span style="font-size: 12px; color: #6F6857">Scripture quotation taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start">
 <a href="free-guide.html" style="color: #C9A24A">Free guide</a>

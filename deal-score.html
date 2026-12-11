@@ -61,7 +61,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div style="position: absolute; inset: 0; background: rgba(11,11,11,0.88)"></div>
 <div style="position: relative; max-width: 900px; margin: 0 auto; padding: 72px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <h1 style="margin: 0; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em">What's your deal's MARGIN score?</h1>
-<p style="margin: 0; font-size: 19px; color: #DDD6C6">Enter 9 numbers from the deal you're looking at. You'll get a score out of 100 and the numbers most likely to break it. These are the same six numbers I wish I had checked before buying my 10-unit.</p>
+<p style="margin: 0; font-size: 19px; color: #DDD6C6">Enter 9 numbers and your loan type from the deal you're looking at. You'll get a score out of 100 and the numbers most likely to break it. It runs the six MARGIN checks I wish I had made before buying my 10-unit.</p>
 <p style="margin: 0; font-size: 14px; color: #A39A82">Takes about 2 minutes. Your numbers stay in your browser and are never sent or saved.</p>
 </div>
 </section>
@@ -71,10 +71,10 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <form id="dsf" novalidate>
 <fieldset class="step" data-step="0"><legend>Rent</legend>
 <div class="f"><label for="units">Number of units</label><input id="units" type="number" min="1" step="1" inputmode="numeric" placeholder="10" required></div>
-<div class="f"><label for="listed">Rent on the listing ($ per month, all units)</label><input id="listed" type="number" min="0" step="1" inputmode="decimal" placeholder="5200" required><small>What the seller or rent roll says.</small></div>
+<div class="f"><label for="listed">Rent on the listing ($ per month, all units)</label><input id="listed" type="number" min="1" step="1" inputmode="decimal" placeholder="5200" required><small>What the seller or rent roll says.</small></div>
 <div class="f"><label for="market">Market rent ($ per month, all units)</label><input id="market" type="number" min="0" step="1" inputmode="decimal" placeholder="5000" required><small>What similar units nearby actually rent for right now.</small></div>
 <div class="f"><label for="collected">Rent actually collected ($ per month)</label><input id="collected" type="number" min="0" step="1" inputmode="decimal" placeholder="Leave blank if you don't know"><small>From bank deposits or the seller's records. Blank counts against the score.</small></div>
-<div class="f"><label for="occ">Occupancy you're assuming (%)</label><input id="occ" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="95" required></div>
+<div class="f"><label for="occ">Occupancy you're assuming (%)</label><input id="occ" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="95" required><small>How full you expect the building to be. 95 means 95% of units rented.</small></div>
 </fieldset>
 <fieldset class="step" data-step="1" hidden><legend>Costs</legend>
 <div class="f"><label for="taxes">Property taxes + insurance ($ per year)</label><input id="taxes" type="number" min="0" step="1" inputmode="decimal" placeholder="6000" required><small>Use the seller's current bill if that's all you have.</small></div>
@@ -174,8 +174,9 @@ function lin(x,good,bad){return clamp((bad-x)/(bad-good));}
 var $=function(id){return document.getElementById(id);};
 var steps=[].slice.call(document.querySelectorAll('.step')),prog=[].slice.call(document.querySelectorAll('.prog li')),cur=0,names=['Rent','Costs','Loan'];
 function show(n){cur=n;steps.forEach(function(x,i){x.hidden=i!==n;});prog.forEach(function(x,i){x.className=i===n?'on':(i<n?'done':'');});$('back').hidden=n===0;$('next').textContent=n<2?'Next: '+names[n+1]:'Get my MARGIN score';var f=steps[n].querySelector('input,select');if(f&&n>0)f.focus();}
-function ok(n){var bad=[].slice.call(steps[n].querySelectorAll('input')).filter(function(x){return !x.checkValidity();});if(bad.length){bad[0].reportValidity();return false;}return true;}
+function ok(n){if(n===0){var l=$('listed');l.setCustomValidity(l.value!==''&&Number(l.value)<=0?'Enter the monthly rent on the listing. It has to be more than 0.':'');}if(n===2){var d=$('debt');d.setCustomValidity($('loan').value==='cash'&&Number(d.value)>0?'You picked No loan (cash). Enter 0 here, or pick your loan type.':'');}var bad=[].slice.call(steps[n].querySelectorAll('input')).filter(function(x){return !x.checkValidity();});if(bad.length){bad[0].reportValidity();return false;}return true;}
 $('back').addEventListener('click',function(){show(cur-1);});
+['listed','debt'].forEach(function(id){$(id).addEventListener('input',function(){this.setCustomValidity('');});});$('loan').addEventListener('change',function(){$('debt').setCustomValidity('');});
 $('dsf').addEventListener('submit',function(e){
 e.preventDefault();
 if(!ok(cur))return;
