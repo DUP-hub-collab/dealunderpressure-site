@@ -64,7 +64,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 </div>
 <div id="stepCode" class="hide">
 <div class="f"><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><small id="codeTo"></small></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="verify" type="button">Log in</button><button class="btn2" id="resend" type="button">Use a different email</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="verify" type="button">Log in</button><button class="btn2" id="again" type="button">Send a new code</button><button class="btn2" id="resend" type="button">Use a different email</button></div>
 </div>
 <p class="msg" id="loginMsg" role="status"></p>
 </section>
@@ -132,12 +132,12 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.1">Invest with greater confidence.</h2>
 <p style="margin:0 0 30px;font-size:18px;color:var(--mute);max-width:40em">One costly mistake could outweigh the price of hundreds of deal analyses. Choose the access that fits your investment goals.</p>
 <div class="cards">
-<div class="pc"><p class="tier">STANDARD</p><p class="price">$97</p><p class="qty">10 deal analyses</p><p class="who">For investors evaluating their next opportunity.</p><ul><li>$9.70 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-cta="dealscore-buy-10" data-dest="gumroad" data-p="deal-score-10" href="https://dealunderpressure.gumroad.com/l/deal-score-10">Get 10 Analyses</a></div>
-<div class="pc"><p class="tier">PROFESSIONAL</p><p class="price">$247</p><p class="qty">30 deal analyses</p><p class="who">For active investors evaluating multiple properties.</p><ul><li>$8.23 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-cta="dealscore-buy-30" data-dest="gumroad" data-p="deal-score-30" href="https://dealunderpressure.gumroad.com/l/deal-score-30">Get 30 Analyses</a></div>
-<div class="pc life"><p class="tier">LIFETIME</p><p class="price">$997</p><p class="qty">Unlimited Deal Score analyses</p><p class="who">For serious investors who want continued access to this specific tool.</p><ul><li>One-time payment</li><li>Lifetime access to Deal Score</li><li>Standard tool updates included</li></ul><a class="btn buy" data-cta="dealscore-buy-lifetime" data-dest="gumroad" data-p="deal-score-lifetime" href="https://dealunderpressure.gumroad.com/l/deal-score-lifetime">Unlock Lifetime Access</a></div>
+<div class="pc"><p class="tier">STANDARD</p><p class="price">$97</p><p class="qty">10 deal analyses</p><p class="who">For investors evaluating their next opportunity.</p><ul><li>$9.70 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-cta="dealscore-buy-10" data-dest="gumroad" data-p="deal-score-10" href="https://dealunderpressure.gumroad.com/l/deal-score-10?wanted=true">Get 10 Analyses</a></div>
+<div class="pc"><p class="tier">PROFESSIONAL</p><p class="price">$247</p><p class="qty">30 deal analyses</p><p class="who">For active investors evaluating multiple properties.</p><ul><li>$8.23 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-cta="dealscore-buy-30" data-dest="gumroad" data-p="deal-score-30" href="https://dealunderpressure.gumroad.com/l/deal-score-30?wanted=true">Get 30 Analyses</a></div>
+<div class="pc life"><p class="tier">LIFETIME</p><p class="price">$997</p><p class="qty">Unlimited Deal Score analyses</p><p class="who">For serious investors who want continued access to this specific tool.</p><ul><li>One-time payment</li><li>Lifetime access to Deal Score</li><li>Standard tool updates included</li></ul><a class="btn buy" data-cta="dealscore-buy-lifetime" data-dest="gumroad" data-p="deal-score-lifetime" href="https://dealunderpressure.gumroad.com/l/deal-score-lifetime?wanted=true">Unlock Lifetime Access</a></div>
 </div>
 <p style="margin:20px 0 0;font-size:14px;color:#6B6455">Lifetime access applies exclusively to Deal Score. Future standalone products are sold separately.</p>
-<p style="margin:10px 0 0;font-size:14px;color:#6B6455">Checkout is through Gumroad. Use the same email you log in with here, and your analyses are added automatically.</p>
+<p style="margin:10px 0 0;font-size:14px;color:#6B6455">Checkout is through Gumroad. Use the same email you log in with here, and your analyses are added automatically. Each button opens checkout for that one package. Gumroad keeps one cart, so if you opened another package earlier, remove it at checkout before you pay.</p>
 <div id="redeem" class="card hide" style="max-width:560px;margin-top:24px">
 <h3 style="margin:0 0 6px;font-size:19px">Already bought? Add it with your license key</h3>
 <p style="margin:0 0 12px;color:var(--mute);font-size:15px">It's in your Gumroad receipt. Only needed if your analyses didn't show up on their own.</p>
@@ -169,7 +169,7 @@ async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'
 function msg(el,t,ok){el.textContent=t||'';el.className='msg '+(t?(ok?'ok':'err'):'');}
 function paint(){
   const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
-  if(!on){$('who').textContent='';return;}
+  if(!on){$('who').textContent='';try{buyLinks();}catch(e){}return;}
   $('who').textContent=acct.email;
   $('left').textContent=acct.free_left;[...$('prog').children].forEach((b,i)=>b.classList.toggle('used',i>=acct.free_left));
   const paid=acct.lifetime?'Lifetime access: unlimited analyses.':(acct.credits>0?acct.credits+' paid '+(acct.credits===1?'analysis':'analyses')+' available.':'');
@@ -183,8 +183,14 @@ function paint(){
 }
 async function refresh(){if(!token){acct=null;paint();return;}const r=await api('/api/me');if(r.account){acct=r.account;paint();renderDeals(r.deals||[]);}}
 function renderDeals(d){$('dealList').innerHTML=d.length?d.map(x=>'<li class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>'+esc(x.label)+'</b> · '+esc(x.units)+' units · score '+esc(x.score)+'</span><button class="btn2" data-open="'+esc(x.id)+'" type="button">Open</button></li>').join(''):'<li style="color:#6B6455">None yet.</li>';}
-function logout(silent){if(token&&!silent)api('/api/logout',{});token=null;store.set('ds_token',null);acct=null;dealId=null;paint();}
-$('sendCode').addEventListener('click',async()=>{email=$('em').value.trim();$('sendCode').disabled=true;const r=await api('/api/auth/start',{email});$('sendCode').disabled=false;if(r.ok){$('stepEmail').classList.add('hide');$('stepCode').classList.remove('hide');$('codeTo').textContent='Sent to '+email+'. Check Promotions or Spam if it isn\'t there in a minute.';msg($('loginMsg'),'');$('code').focus();}else msg($('loginMsg'),r.error||'Something went wrong.');});
+function logout(silent){if(token&&!silent)api('/api/logout',{});token=null;store.set('ds_token',null);acct=null;dealId=null;email='';
+  ['em','code'].forEach(i=>{if($(i))$(i).value='';});if($('codeTo'))$('codeTo').textContent='';msg($('loginMsg'),'');$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');
+  if($('result'))$('result').classList.add('hide');if($('dealList'))$('dealList').innerHTML='';document.querySelectorAll('#analyze input').forEach(x=>{x.value='';});paint();}
+async function sendCode(){email=$('em').value.trim()||email;$('sendCode').disabled=true;const r=await api('/api/auth/start',{email});$('sendCode').disabled=false;if(r.ok){$('stepEmail').classList.add('hide');$('stepCode').classList.remove('hide');$('codeTo').textContent='Sent to '+email+'. Check Promotions or Spam if it isn\'t there in a minute.';msg($('loginMsg'),'');$('code').focus();}else msg($('loginMsg'),r.error||'Something went wrong.');}
+$('sendCode').addEventListener('click',sendCode);
+$('again').addEventListener('click',async()=>{$('code').value='';await sendCode();if(!$('loginMsg').textContent)msg($('loginMsg'),'New code sent.',true);});
+$('em').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendCode();}});
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('verify').click();}});
 $('verify').addEventListener('click',async()=>{const r=await api('/api/auth/verify',{email,code:$('code').value});if(r.token){token=r.token;store.set('ds_token',token);acct=r.account;msg($('loginMsg'),'');paint();refresh();}else msg($('loginMsg'),r.error||'Something went wrong.');});
 $('resend').addEventListener('click',()=>{$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');});
 $('logout').addEventListener('click',()=>logout(false));
@@ -209,10 +215,9 @@ $('another').addEventListener('click',()=>{clearForm();$('analyze').scrollIntoVi
 $('newDeal').addEventListener('click',()=>{clearForm();});
 $('dealList').addEventListener('click',async e=>{const id=e.target.getAttribute('data-open');if(!id)return;const r=await api('/api/deal?id='+encodeURIComponent(id));if(r.inputs){$('label').value=r.label;F.forEach(k=>$(k).value=r.inputs[k]==null?'':r.inputs[k]);$('loan').value=r.inputs.loan;setEdit(r.id);$('result').classList.add('hide');$('analyze').scrollIntoView({behavior:'smooth'});}});
 $('addLic').addEventListener('click',async()=>{const r=await api('/api/redeem',{license_key:$('lic').value});if(r.account){acct=r.account;paint();}msg($('licMsg'),r.ok?'Added. You\'re all set.':(r.error||'Something went wrong.'),r.ok);});
-function buyLinks(){document.querySelectorAll('.buy').forEach(a=>{const h='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+(acct?'?email='+encodeURIComponent(acct.email):'');if(a.getAttribute('href')===h)return;const b=a.cloneNode(true);b.querySelectorAll('.logo-full').forEach(x=>x.remove());b.href=h;a.replaceWith(b);});}buyLinks();
+function buyLinks(){document.querySelectorAll('.buy').forEach(a=>{a.href='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+'?wanted=true'+(acct?'&email='+encodeURIComponent(acct.email):'');});}buyLinks();
 refresh();paint();
 }
 </script>
-<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
