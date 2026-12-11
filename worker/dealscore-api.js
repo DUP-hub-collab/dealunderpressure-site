@@ -1,6 +1,6 @@
 // Deal Score API — Cloudflare Worker (module syntax)
 // Bindings: DB (D1 "dealscore")
-// Secrets: RESEND_KEY, PEPPER, PING_SECRET
+// Secret: RESEND_KEY (set by the owner). Internal hashing pepper is generated once and kept in D1 (config table).
 // Vars: ALLOWED_ORIGINS (comma list), MAIL_FROM,
 //       GUMROAD_PRODUCT_10, GUMROAD_PRODUCT_30, GUMROAD_PRODUCT_LIFE (license product IDs)
 
@@ -179,7 +179,17 @@ async function grantSale(env, user, v) {
 }
 
 // ---------- routes ----------
+let PEPPER_CACHE = null;
+async function pepper(env) {
+  if (PEPPER_CACHE) return PEPPER_CACHE;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL)').run();
+  await env.DB.prepare('INSERT OR IGNORE INTO config (k, v) VALUES (?, ?)').bind('pepper', randHex(32)).run();
+  const r = await env.DB.prepare('SELECT v FROM config WHERE k=?').bind('pepper').first();
+  PEPPER_CACHE = r.v; return PEPPER_CACHE;
+}
+
 async function route(req, env) {
+  env = { ...env, PEPPER: await pepper(env) };
   const url = new URL(req.url);
   const p = url.pathname;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
@@ -219,9 +229,9 @@ async function route(req, env) {
     return json(req, env, { token: tok, account: account(user) });
   }
 
-  // Gumroad Ping (Settings > Advanced > Ping endpoint), URL carries ?k=PING_SECRET
+  // Gumroad Ping (Settings > Advanced > Ping endpoint). Not trusted on its own:
+  // every ping is re-verified against Gumroad's license API before anything is granted.
   if (p === '/api/gumroad-ping' && req.method === 'POST') {
-    if (url.searchParams.get('k') !== env.PING_SECRET) return new Response('no', { status: 403 });
     const form = await req.formData().catch(() => null);
     if (!form) return new Response('ok');
     const key = form.get('license_key'); const email = cleanEmail(form.get('email')); const pid = form.get('product_id');

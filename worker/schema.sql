@@ -54,3 +54,4 @@ CREATE TABLE IF NOT EXISTS rate (
 );
 CREATE INDEX IF NOT EXISTS deals_user ON deals(user_id);
 CREATE INDEX IF NOT EXISTS sales_user ON sales(user_id);
+CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL);
