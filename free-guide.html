@@ -45,7 +45,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em">8 Truths That Can Keep Your Rental Property Deal From Falling Apart</h1>
 <p style="margin: 0; font-size: 19px; color: #DDD6C6; max-width: 600px">From a 10-unit landlord who projected $5,200 a month and collected $4,000 on a good month. What most investors don't see until it's already costing them money.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 6px">
-<div id="signup" style="width: 100%; max-width: 540px" data-cta="freeguide-embed-form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b11ebe06-7ee5-45c9-943e-1b10061720ed"></script></div>
+<div id="signup" style="width: 100%; max-width: 540px; min-height: 64px; scroll-margin-top: 140px" data-cta="freeguide-embed-form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b11ebe06-7ee5-45c9-943e-1b10061720ed"></script></div>
 <span style="font-size: 14px; color: #BDB39A">Free. One email with the guide, then real breakdowns from owning rental property. Unsubscribe anytime.</span>
 <div style="width: 100%; max-width: 540px; font-size: 15px; color: #DDD6C6; display: flex; flex-direction: column; gap: 4px"><strong style="color: #F5F2EB">What happens next</strong><span>Enter your email above. Right after you sign up, you get an email from Deal Under Pressure titled "Your copy of 8 Truths is inside." Don't see it in a few minutes? Check your Promotions or Spam folder.</span></div>
 </div>
@@ -126,5 +126,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 
 </div>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+<script>(function(){function go(){var el=document.getElementById('signup');if(!el)return;var r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)el.scrollIntoView({block:'center'});}
+function settle(){[150,600,1200,2200,3500].forEach(function(t){setTimeout(go,t);});}
+if(location.hash==='#signup'){if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',settle);settle();}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#signup"]');if(!a)return;e.preventDefault();history.replaceState(null,'','#signup');go();setTimeout(go,700);});})();</script>
 </body>
 </html>
