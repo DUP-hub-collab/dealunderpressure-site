@@ -7,8 +7,9 @@
 const FREE_ANALYSES = 3;
 const CODE_TTL = 10 * 60;          // seconds
 const SESSION_TTL = 90 * 24 * 3600; // 90 days
-const MAX_EDITS = 20;              // free re-runs of the same property
-const EDIT_WINDOW = 30 * 24 * 3600;
+const MAX_EDITS = 5;               // free re-runs of the same property
+const EDIT_WINDOW = 7 * 24 * 3600;
+const rerunsLeft = (d, t) => (d.created + EDIT_WINDOW > t ? Math.max(0, MAX_EDITS - d.edits) : 0);
 
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -249,8 +250,9 @@ async function route(req, env) {
   if (!user) return json(req, env, { error: 'Please log in again.', login: true }, 401);
 
   if (p === '/api/me') {
-    const deals = await env.DB.prepare('SELECT id, label, units, score, edits, updated FROM deals WHERE user_id=? ORDER BY updated DESC LIMIT 50').bind(user.id).all();
-    return json(req, env, { account: account(user), deals: deals.results });
+    const deals = await env.DB.prepare('SELECT id, label, units, score, edits, created, updated FROM deals WHERE user_id=? ORDER BY updated DESC LIMIT 50').bind(user.id).all();
+    const t = now();
+    return json(req, env, { account: account(user), deals: deals.results.map(d => ({ ...d, reruns_left: rerunsLeft(d, t) })) });
   }
 
   if (p === '/api/logout' && req.method === 'POST') {
@@ -283,7 +285,7 @@ async function route(req, env) {
       const d = await env.DB.prepare('SELECT * FROM deals WHERE id=? AND user_id=?').bind(String(b.deal_id), user.id).first();
       if (d && d.label.toLowerCase() === label.toLowerCase() && d.units === f.units && d.edits < MAX_EDITS && d.created + EDIT_WINDOW > t) {
         await env.DB.prepare('UPDATE deals SET inputs=?, score=?, edits=edits+1, updated=? WHERE id=?').bind(JSON.stringify(f), res.score, t, d.id).run();
-        return json(req, env, { deal_id: d.id, charged: 'none', edit: true, ...res, account: account(user) });
+        return json(req, env, { deal_id: d.id, charged: 'none', edit: true, reruns_left: rerunsLeft({ created: d.created, edits: d.edits + 1 }, t), ...res, account: account(user) });
       }
     }
     // New analysis: lifetime, then free, then paid credits
@@ -304,13 +306,13 @@ async function route(req, env) {
       env.DB.prepare('INSERT INTO ledger (user_id, delta_free, delta_credits, reason, ref, created) VALUES (?, ?, ?, ?, ?, ?)').bind(user.id, paid === 'free' ? -1 : 0, paid === 'credit' ? -1 : 0, 'analysis', id, t),
     ]);
     const fresh = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(user.id).first();
-    return json(req, env, { deal_id: id, charged: paid, edit: false, ...res, account: account(fresh) });
+    return json(req, env, { deal_id: id, charged: paid, edit: false, reruns_left: MAX_EDITS, ...res, account: account(fresh) });
   }
 
   if (p === '/api/deal' && req.method === 'GET') {
-    const d = await env.DB.prepare('SELECT id, label, units, inputs, score, edits FROM deals WHERE id=? AND user_id=?').bind(url.searchParams.get('id') || '', user.id).first();
+    const d = await env.DB.prepare('SELECT id, label, units, inputs, score, edits, created FROM deals WHERE id=? AND user_id=?').bind(url.searchParams.get('id') || '', user.id).first();
     if (!d) return json(req, env, { error: 'Not found.' }, 404);
-    return json(req, env, { ...d, inputs: JSON.parse(d.inputs) });
+    return json(req, env, { ...d, reruns_left: rerunsLeft(d, now()), inputs: JSON.parse(d.inputs) });
   }
 
   return json(req, env, { error: 'Not found.' }, 404);
