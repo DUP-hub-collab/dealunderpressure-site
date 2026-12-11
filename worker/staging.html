@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Score (staging) — Deal Under Pressure</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="https://dealunderpressure.com/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--blk:#0B0B0B;--gold:#C9A24A;--gold2:#E2C27A;--cream:#F5F2EB;--ink:#141310;--mute:#4A4537;--line:#E2DACB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:#8A6A1F}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--gold);color:var(--blk);font:700 17px/1.2 Inter,sans-serif;padding:15px 26px;border-radius:4px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--gold2)}.btn[disabled]{opacity:.55;cursor:default}
+.btn2{background:transparent;color:#7A5E1E;border:1px solid #C9A24A;font:600 15px Inter,sans-serif;padding:11px 16px;border-radius:4px;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px;box-shadow:0 10px 30px rgba(20,19,16,.05)}
+h1{margin:0 0 10px;font-size:clamp(32px,4.4vw,48px);line-height:1.06;font-weight:800;letter-spacing:-.02em;color:var(--blk)}
+h2{margin:0 0 8px;font-size:26px;font-weight:800;color:var(--blk)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #CFC6B4;border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
+small{display:block;color:#6B6455;font-size:13px;margin-top:5px}
+.f{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 22px}
+.msg{margin:12px 0 0;font-size:15px}.msg.err{color:#B5452F;font-weight:600}.msg.ok{color:#3F6B2E;font-weight:600}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div style="background:#B5452F;color:#fff;text-align:center;font-size:14px;padding:8px 14px">Staging page for testing. Not on dealunderpressure.com. Paid packages can't be bought yet.</div>
+<header style="background:var(--blk);border-bottom:1px solid #262218">
+<nav class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:12px;padding-bottom:12px">
+<a href="https://dealunderpressure.com/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F5F2EB"><img src="https://dealunderpressure.com/images/logo.png" alt="Deal Under Pressure logo" width="40" height="40" style="border-radius:4px"><span style="font-weight:800;letter-spacing:.14em;font-size:13px">DEAL UNDER PRESSURE</span></a>
+<span id="who" style="color:#BDB39A;font-size:14px"></span>
+</nav>
+</header>
+
+<main class="wrap" style="padding-top:44px;padding-bottom:80px">
+<h1>What's your deal's MARGIN score?</h1>
+<p style="margin:0 0 30px;font-size:18px;color:var(--mute);max-width:44em">Enter 9 numbers and your loan type from the deal you're looking at. You get a score out of 100, the numbers most likely to break it, and the question to ask the seller about each one. Your first three analyses are free.</p>
+
+<!-- Login -->
+<section id="login" class="card" style="max-width:560px">
+<h2>Log in to start your free analyses</h2>
+<p style="margin:0 0 16px;color:var(--mute)">We'll email you a 6-digit code. No password, no payment.</p>
+<div id="stepEmail">
+<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+<button class="btn" id="sendCode" type="button">Email me a code</button>
+</div>
+<div id="stepCode" class="hide">
+<div class="f"><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><small id="codeTo"></small></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="verify" type="button">Log in</button><button class="btn2" id="resend" type="button">Use a different email</button></div>
+</div>
+<p class="msg" id="loginMsg" role="status"></p>
+</section>
+
+<!-- Trial / balance -->
+<section id="trial" class="card hide" style="max-width:640px">
+<h2 id="trialTitle">Your Free Trial</h2>
+<p style="margin:0;font-size:18px;color:var(--mute)" id="trialLine"><b id="left" style="color:var(--blk);font-size:22px">3</b> of 3 free analyses remaining</p>
+<div id="prog" aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 18px"><i></i><i></i><i></i></div>
+<p id="paidLine" class="hide" style="margin:0 0 14px;font-weight:600"></p>
+<p id="outMsg" class="hide" style="margin:0 0 18px;padding:14px 16px;border-left:4px solid var(--gold);background:#FBF7EC;font-weight:600;color:var(--blk)">Your free trial is complete. Choose an access package below to continue.</p>
+<a class="btn" id="goAnalyze" href="#analyze">Analyze a Property →</a>
+<button class="btn2" id="logout" type="button" style="margin-left:10px">Log out</button>
+</section>
+<style>#prog i{height:12px;border-radius:99px;background:var(--gold)}#prog i.used{background:#9E9A93}</style>
+
+<!-- Saved properties -->
+<section id="mine" class="hide" style="margin-top:28px;max-width:640px">
+<h2 style="font-size:20px">Your properties</h2>
+<p style="margin:0 0 10px;color:var(--mute);font-size:15px">Open one to change its numbers. Re-running the same property is free.</p>
+<ul id="dealList" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"></ul>
+</section>
+
+<!-- Analyze -->
+<section id="analyze" class="card hide" style="margin-top:32px">
+<h2 id="formTitle">Analyze a property</h2>
+<p id="editNote" class="hide" style="margin:0 0 14px;color:#3F6B2E;font-weight:600">Editing a saved property. Running it again won't use an analysis.</p>
+<form id="dsf" novalidate>
+<div class="f" style="max-width:560px"><label for="label">Property name or address</label><input id="label" maxlength="120" placeholder="e.g. 10 1st Ave NW" required><small>So you can find it again. Changing it, or the unit count, makes it a new analysis.</small></div>
+<div class="grid">
+<div class="f"><label for="units">Number of units</label><input id="units" type="number" min="1" step="1" inputmode="numeric" placeholder="10" required></div>
+<div class="f"><label for="listed">Rent on the listing ($ per month, all units)</label><input id="listed" type="number" min="1" step="1" inputmode="decimal" placeholder="5200" required><small>What the seller or rent roll says.</small></div>
+<div class="f"><label for="market">Market rent ($ per month, all units)</label><input id="market" type="number" min="0" step="1" inputmode="decimal" placeholder="5000" required><small>What similar units nearby actually rent for.</small></div>
+<div class="f"><label for="collected">Rent actually collected ($ per month)</label><input id="collected" type="number" min="0" step="1" inputmode="decimal" placeholder="Leave blank if you don't know"><small>Blank counts against the score.</small></div>
+<div class="f"><label for="occ">Occupancy you're assuming (%)</label><input id="occ" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="95" required><small>95 means 95% of units rented.</small></div>
+<div class="f"><label for="taxes">Property taxes + insurance ($ per year)</label><input id="taxes" type="number" min="0" step="1" inputmode="decimal" placeholder="6000" required></div>
+<div class="f"><label for="opex">Other expenses ($ per month)</label><input id="opex" type="number" min="0" step="1" inputmode="decimal" placeholder="1200" required><small>Utilities you pay, repairs, management, turnover.</small></div>
+<div class="f"><label for="debt">Mortgage payment ($ per month)</label><input id="debt" type="number" min="0" step="1" inputmode="decimal" placeholder="2200" required><small>Enter 0 if paying cash.</small></div>
+<div class="f"><label for="loan">Loan type</label><select id="loan"><option value="fixed">Fixed rate, 10+ years</option><option value="arm">Adjustable rate</option><option value="balloon">Balloon or resets within 5 years</option><option value="cash">No loan (cash)</option></select></div>
+<div class="f"><label for="reserves">Cash reserves for this property ($)</label><input id="reserves" type="number" min="0" step="1" inputmode="decimal" placeholder="10000" required><small>Money set aside after closing.</small></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="run" type="submit">Get my MARGIN score</button><button class="btn2 hide" id="newDeal" type="button">Start a new property instead</button></div>
+<p class="msg" id="runMsg" role="status"></p>
+</form>
+</section>
+
+<!-- Result -->
+<section id="result" class="hide" style="margin-top:32px">
+<div class="card" style="text-align:center;background:var(--blk);border-color:#2A261B;color:#F5F2EB">
+<p id="resLabel" style="margin:0;color:#BDB39A"></p>
+<svg viewBox="0 0 300 170" width="100%" style="max-width:360px" role="img" aria-label="Deal Score gauge">
+<path d="M30 150 A120 120 0 0 1 65.1 65.1" fill="none" stroke="#B5452F" stroke-width="22"/><path d="M65.1 65.1 A120 120 0 0 1 150 30" fill="none" stroke="#D08A2E" stroke-width="22"/><path d="M150 30 A120 120 0 0 1 234.9 65.1" fill="none" stroke="#C9A24A" stroke-width="22"/><path d="M234.9 65.1 A120 120 0 0 1 270 150" fill="none" stroke="#5E8C4A" stroke-width="22"/>
+<g id="needle" style="transform-origin:150px 150px;transition:transform 1s"><path d="M146 150 L150 44 L154 150 Z" fill="#F5F2EB"/></g><circle cx="150" cy="150" r="11" fill="#F5F2EB"/><circle cx="150" cy="150" r="4" fill="#0B0B0B"/></svg>
+<div style="display:flex;justify-content:center;align-items:baseline;gap:6px"><span id="score" style="font-size:58px;font-weight:800;line-height:1">0</span><span style="color:#BDB39A;font-size:20px">/ 100</span></div>
+<p id="tier" style="margin:6px 0 0;font-size:22px;font-weight:800"></p>
+<p id="charged" style="margin:8px 0 0;color:#BDB39A;font-size:14px"></p>
+</div>
+<h2 style="margin-top:30px">Where this deal is weakest</h2>
+<ol id="weak" style="padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:17px"></ol>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px"><button class="btn2" id="editThis" type="button">Change numbers on this property (free)</button><button class="btn2" id="another" type="button">Analyze another property</button></div>
+</section>
+
+<!-- Packages -->
+<section id="packages" style="margin-top:64px">
+<h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.1">Invest with greater confidence.</h2>
+<p style="margin:0 0 30px;font-size:18px;color:var(--mute);max-width:40em">One costly mistake could outweigh the price of hundreds of deal analyses. Choose the access that fits your investment goals.</p>
+<div class="cards">
+<div class="pc"><p class="tier">STANDARD</p><p class="price">$97</p><p class="qty">10 deal analyses</p><p class="who">For investors evaluating their next opportunity.</p><ul><li>$9.70 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-p="deal-score-10" href="#">Get 10 Analyses</a></div>
+<div class="pc"><p class="tier">PROFESSIONAL</p><p class="price">$247</p><p class="qty">30 deal analyses</p><p class="who">For active investors evaluating multiple properties.</p><ul><li>$8.23 per analysis</li><li>Full Deal Score analysis</li><li>Purchase additional analyses at the same package pricing</li></ul><a class="btn buy" data-p="deal-score-30" href="#">Get 30 Analyses</a></div>
+<div class="pc life"><p class="tier">LIFETIME</p><p class="price">$997</p><p class="qty">Unlimited Deal Score analyses</p><p class="who">For serious investors who want continued access to this specific tool.</p><ul><li>One-time payment</li><li>Lifetime access to Deal Score</li><li>Standard tool updates included</li></ul><a class="btn buy" data-p="deal-score-lifetime" href="#">Unlock Lifetime Access</a></div>
+</div>
+<p style="margin:20px 0 0;font-size:14px;color:#6B6455">Lifetime access applies exclusively to Deal Score. Future standalone products are sold separately.</p>
+<p style="margin:10px 0 0;font-size:14px;color:#6B6455">Checkout is through Gumroad. Use the same email you log in with here, and your analyses are added automatically.</p>
+<div id="redeem" class="card hide" style="max-width:560px;margin-top:24px">
+<h3 style="margin:0 0 6px;font-size:19px">Already bought? Add it with your license key</h3>
+<p style="margin:0 0 12px;color:var(--mute);font-size:15px">It's in your Gumroad receipt. Only needed if your analyses didn't show up on their own.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><input id="lic" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="flex:1 1 260px"><button class="btn" id="addLic" type="button">Add analyses</button></div>
+<p class="msg" id="licMsg" role="status"></p>
+</div>
+</section>
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.pc p{margin:0}.tier{font-size:14px;font-weight:800;letter-spacing:.12em;color:#8A6A1F}.price{font-size:48px;font-weight:800;line-height:1;color:var(--blk)}
+.qty{font-size:19px;font-weight:700;color:var(--blk)}.who{color:var(--mute)}
+.pc ul{margin:6px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}.pc li{display:flex;gap:10px}.pc li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:2px;background:var(--gold)}
+.pc .btn{width:100%}.life{background:var(--blk);border-color:var(--gold);color:var(--cream)}.life .tier,.life .price{color:var(--gold)}.life .qty{color:#fff}.life .who,.life li{color:#DDD6C6}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</main>
+
+<footer style="background:#080808;color:#A39A82;font-size:14px"><div class="wrap" style="padding-top:30px;padding-bottom:30px">© 2026 Deal Under Pressure. For education only, not legal, tax or financial advice. Questions: jksolutions19@gmail.com</div></footer>
+
+<script>
+{
+const API=/workers\.dev$/.test(location.hostname)?location.origin:"https://dealscore-api.jksolutions19.workers.dev";
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let token=store.get('ds_token'),acct=null,dealId=null,email=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(r.status===401&&j.login){logout(true)}return {status:r.status,...j};}
+function msg(el,t,ok){el.textContent=t||'';el.className='msg '+(t?(ok?'ok':'err'):'');}
+function paint(){
+  const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
+  if(!on){$('who').textContent='';return;}
+  $('who').textContent=acct.email;
+  $('left').textContent=acct.free_left;[...$('prog').children].forEach((b,i)=>b.classList.toggle('used',i>=acct.free_left));
+  const paid=acct.lifetime?'Lifetime access: unlimited analyses.':(acct.credits>0?acct.credits+' paid '+(acct.credits===1?'analysis':'analyses')+' available.':'');
+  $('paidLine').textContent=paid;$('paidLine').classList.toggle('hide',!paid);
+  const out=!acct.lifetime&&acct.free_left===0&&acct.credits===0;
+  $('outMsg').classList.toggle('hide',!out);$('goAnalyze').classList.toggle('hide',out);
+  $('trialTitle').textContent=acct.lifetime?'Your Deal Score access':(acct.free_left>0?'Your Free Trial':'Your Deal Score access');
+}
+async function refresh(){if(!token){acct=null;paint();return;}const r=await api('/api/me');if(r.account){acct=r.account;paint();renderDeals(r.deals||[]);}}
+function renderDeals(d){$('dealList').innerHTML=d.length?d.map(x=>'<li class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>'+esc(x.label)+'</b> · '+esc(x.units)+' units · score '+esc(x.score)+'</span><button class="btn2" data-open="'+esc(x.id)+'" type="button">Open</button></li>').join(''):'<li style="color:#6B6455">None yet.</li>';}
+function logout(silent){if(token&&!silent)api('/api/logout',{});token=null;store.set('ds_token',null);acct=null;dealId=null;paint();}
+$('sendCode').addEventListener('click',async()=>{email=$('em').value.trim();$('sendCode').disabled=true;const r=await api('/api/auth/start',{email});$('sendCode').disabled=false;if(r.ok){$('stepEmail').classList.add('hide');$('stepCode').classList.remove('hide');$('codeTo').textContent='Sent to '+email+'. Check Promotions or Spam if it isn\'t there in a minute.';msg($('loginMsg'),'');$('code').focus();}else msg($('loginMsg'),r.error||'Something went wrong.');});
+$('verify').addEventListener('click',async()=>{const r=await api('/api/auth/verify',{email,code:$('code').value});if(r.token){token=r.token;store.set('ds_token',token);acct=r.account;msg($('loginMsg'),'');paint();refresh();}else msg($('loginMsg'),r.error||'Something went wrong.');});
+$('resend').addEventListener('click',()=>{$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');});
+$('logout').addEventListener('click',()=>logout(false));
+const F=['units','listed','market','collected','occ','taxes','opex','debt','reserves'];
+function setEdit(id){dealId=id;$('editNote').classList.toggle('hide',!id);$('newDeal').classList.toggle('hide',!id);$('formTitle').textContent=id?'Change this property':'Analyze a property';}
+$('dsf').addEventListener('submit',async e=>{e.preventDefault();
+  const inputs={};F.forEach(k=>inputs[k]=$(k).value===''?null:Number($(k).value));inputs.loan=$('loan').value;
+  if(inputs.loan==='cash'&&inputs.debt>0){msg($('runMsg'),'You picked No loan (cash). Enter 0 for the mortgage, or pick your loan type.');return;}
+  $('run').disabled=true;const r=await api('/api/score',{label:$('label').value,inputs,deal_id:dealId});$('run').disabled=false;
+  if(r.account){acct=r.account;paint();}
+  if(r.status===402){msg($('runMsg'),'You have no analyses left. Choose a package below, then run it again. Your numbers are still here.');$('packages').scrollIntoView({behavior:'smooth'});return;}
+  if(r.error){msg($('runMsg'),r.error);return;}
+  msg($('runMsg'),'');setEdit(r.deal_id);showResult(r);refresh();});
+function showResult(r){const s=r.score;$('resLabel').textContent=$('label').value;$('score').textContent=s;
+  const t=s>=80?['Built to hold','#7FAF68']:s>=60?['Solid, with gaps','#C9A24A']:s>=40?['Under pressure','#D08A2E']:['Fragile','#D2604A'];$('tier').textContent=t[0];$('tier').style.color=t[1];
+  $('charged').textContent={free:'Used 1 free analysis.',credit:'Used 1 paid analysis.',lifetime:'Lifetime access.',none:'Same property re-run. No analysis used.'}[r.charged]||'';
+  $('weak').innerHTML=r.letters.slice().sort((a,b)=>a.s-b.s).slice(0,3).map(x=>'<li><strong>'+esc(x.k)+' — '+esc(x.n)+':</strong> '+esc(x.line)+' <span style="color:#8A6A1F">Ask: '+esc(x.ask)+'</span></li>').join('');
+  $('result').classList.remove('hide');$('needle').style.transform='rotate(-90deg)';$('result').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('needle').style.transform='rotate('+(s*1.8-90)+'deg)';},400);}
+$('editThis').addEventListener('click',()=>{$('analyze').scrollIntoView({behavior:'smooth'});});
+function clearForm(){$('dsf').reset();setEdit(null);$('result').classList.add('hide');}
+$('another').addEventListener('click',()=>{clearForm();$('analyze').scrollIntoView({behavior:'smooth'});});
+$('newDeal').addEventListener('click',()=>{clearForm();});
+$('dealList').addEventListener('click',async e=>{const id=e.target.getAttribute('data-open');if(!id)return;const r=await api('/api/deal?id='+encodeURIComponent(id));if(r.inputs){$('label').value=r.label;F.forEach(k=>$(k).value=r.inputs[k]==null?'':r.inputs[k]);$('loan').value=r.inputs.loan;setEdit(r.id);$('result').classList.add('hide');$('analyze').scrollIntoView({behavior:'smooth'});}});
+$('addLic').addEventListener('click',async()=>{const r=await api('/api/redeem',{license_key:$('lic').value});if(r.account){acct=r.account;paint();}msg($('licMsg'),r.ok?'Added. You\'re all set.':(r.error||'Something went wrong.'),r.ok);});
+document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const u='https://dealunderpressure.gumroad.com/l/'+a.dataset.p+'?wanted=true'+(acct?'&email='+encodeURIComponent(acct.email):'');location.href=u;}));
+refresh();paint();
+}
+</script>
+</body>
+</html>
