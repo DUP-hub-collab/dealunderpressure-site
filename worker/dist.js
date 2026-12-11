@@ -155,7 +155,7 @@ async function verifyLicense(env, key, onlyProductId) {
     const r = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body });
     if (!r.ok) continue;
     const j = await r.json().catch(() => null);
-    if (j && j.success && j.purchase) return { product: p, purchase: j.purchase };
+    if (j && j.success && j.purchase) return { product: p, purchase: j.purchase, key };
   }
   return null;
 }
@@ -166,7 +166,11 @@ async function grantSale(env, user, v) {
   if (!saleId) return { ok: false, error: 'Purchase not found.' };
   const ins = await env.DB.prepare('INSERT OR IGNORE INTO sales (sale_id, user_id, product, credits, created) VALUES (?, ?, ?, ?, ?)')
     .bind(saleId, user.id, v.product.name, v.product.lifetime ? -1 : v.product.credits, now()).run();
-  if (!ins.meta.changes) return { ok: false, already: true, error: 'This purchase has already been added to an account.' };
+  if (!ins.meta.changes) {
+    if (v.key) await env.DB.prepare('UPDATE sales SET license_key=? WHERE sale_id=? AND license_key IS NULL').bind(v.key, saleId).run();
+    return { ok: false, already: true, error: 'This purchase has already been added to an account.' };
+  }
+  if (v.key) await env.DB.prepare('UPDATE sales SET license_key=?, checked=? WHERE sale_id=?').bind(v.key, now(), saleId).run();
   if (v.product.lifetime) {
     await env.DB.batch([
       env.DB.prepare('UPDATE users SET lifetime=1 WHERE id=?').bind(user.id),
@@ -181,12 +185,47 @@ async function grantSale(env, user, v) {
   return { ok: true, product: v.product.name };
 }
 
+// Refund/chargeback check: re-verify recent sales with Gumroad (at most hourly per sale, for 120 days)
+const RECHECK_EVERY = 3600, RECHECK_FOR = 120 * 24 * 3600;
+async function recheckRefunds(env, user) {
+  const t = now();
+  const rows = await env.DB.prepare('SELECT sale_id, product, credits, license_key FROM sales WHERE user_id=? AND refunded=0 AND license_key IS NOT NULL AND created>? AND (checked IS NULL OR checked<?) LIMIT 5')
+    .bind(user.id, t - RECHECK_FOR, t - RECHECK_EVERY).all();
+  let changed = false;
+  for (const s of rows.results || []) {
+    const prod = products(env).find(p => p.name === s.product);
+    if (!prod) continue;
+    let v = null;
+    try { v = await verifyLicense(env, s.license_key, prod.id); } catch (e) { continue; }
+    if (!v) continue; // Gumroad unreachable or key not found: try again later
+    const pu = v.purchase;
+    if (pu.refunded || pu.chargebacked || pu.disputed) {
+      const stmts = [env.DB.prepare('UPDATE sales SET refunded=1, checked=? WHERE sale_id=?').bind(t, s.sale_id)];
+      if (prod.lifetime) {
+        stmts.push(env.DB.prepare("UPDATE users SET lifetime=CASE WHEN EXISTS (SELECT 1 FROM sales WHERE user_id=? AND product='deal-score-lifetime' AND refunded=0 AND sale_id<>?) THEN 1 ELSE 0 END WHERE id=?").bind(user.id, s.sale_id, user.id));
+        stmts.push(env.DB.prepare('INSERT INTO ledger (user_id, reason, ref, created) VALUES (?, ?, ?, ?)').bind(user.id, 'refund-lifetime', s.sale_id, t));
+      } else {
+        stmts.push(env.DB.prepare('UPDATE users SET credits=MAX(0, credits-?) WHERE id=?').bind(s.credits, user.id));
+        stmts.push(env.DB.prepare('INSERT INTO ledger (user_id, delta_credits, reason, ref, created) VALUES (?, ?, ?, ?, ?)').bind(user.id, -s.credits, 'refund', s.sale_id, t));
+      }
+      await env.DB.batch(stmts);
+      changed = true;
+    } else {
+      await env.DB.prepare('UPDATE sales SET checked=? WHERE sale_id=?').bind(t, s.sale_id).run();
+    }
+  }
+  return changed ? await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(user.id).first() : user;
+}
+
 // ---------- routes ----------
 let PEPPER_CACHE = null;
 async function pepper(env) {
   if (PEPPER_CACHE) return PEPPER_CACHE;
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL)').run();
   await env.DB.prepare('INSERT OR IGNORE INTO config (k, v) VALUES (?, ?)').bind('pepper', randHex(32)).run();
+  for (const sql of ['ALTER TABLE sales ADD COLUMN license_key TEXT', 'ALTER TABLE sales ADD COLUMN checked INTEGER']) {
+    try { await env.DB.prepare(sql).run(); } catch (e) { /* column already exists */ }
+  }
   const r = await env.DB.prepare('SELECT v FROM config WHERE k=?').bind('pepper').first();
   PEPPER_CACHE = r.v; return PEPPER_CACHE;
 }
@@ -249,8 +288,9 @@ async function route(req, env) {
   }
 
   // everything below needs a login
-  const user = await userFromAuth(req, env);
+  let user = await userFromAuth(req, env);
   if (!user) return json(req, env, { error: 'Please log in again.', login: true }, 401);
+  if (p === '/api/me' || p === '/api/score') user = await recheckRefunds(env, user);
 
   if (p === '/api/me') {
     const deals = await env.DB.prepare('SELECT id, label, units, score, edits, created, updated FROM deals WHERE user_id=? ORDER BY updated DESC LIMIT 50').bind(user.id).all();
