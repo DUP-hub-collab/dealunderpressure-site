@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /preview/
 Disallow: /preview-home.html
 Disallow: /preview-deal-score.html
 Sitemap: https://dealunderpressure.com/sitemap.xml
