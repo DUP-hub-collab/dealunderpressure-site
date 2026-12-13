@@ -55,19 +55,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <h1>Deal Score: check your rental deal in 2 minutes</h1>
 <p style="margin:0 0 30px;font-size:18px;color:var(--mute);max-width:44em">Enter 9 numbers and your loan type from the deal you're looking at. You get a score out of 100, the numbers most likely to break it, and the question to ask the seller about each one. Your first three analyses are free.</p>
 
-<!-- Sample result (before login) -->
-<section id="sample" aria-label="Sample Deal Score result" style="background:#F5F2EB;color:#141310;border-radius:8px;padding:22px;max-width:560px;margin:0 0 28px">
-<p style="margin:0;font-size:13px;font-weight:700;color:#8A6A1F">Here's what you get. Sample result, made-up example deal</p>
-<p style="margin:6px 0 0;font-size:15px;color:#4A4537">8 units · listing rent $6,400/mo · market rent $6,000 · collected $5,300 · 92% occupancy · taxes + insurance $9,000/yr · other expenses $1,500/mo · mortgage $3,300/mo · balloon loan · $12,000 reserves</p>
-<p style="margin:8px 0 2px;display:flex;align-items:baseline;gap:12px"><b style="font-size:52px;line-height:1">31</b><em style="font-style:normal;font-size:15px;color:#6F6857">out of 100</em><span style="font-size:20px;font-weight:800;color:#C0503B">Fragile</span></p>
-<p style="margin:6px 0 0;font-weight:800">Where this deal is weakest</p>
-<ol style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px">
-<li><strong>A — Assessed taxes &amp; insurance:</strong> If taxes and insurance double, the building covers its mortgage 0.88 times over. <span style="color:#8A6A1F">Ask: What will the tax bill be after the sale is reassessed?</span></li>
-<li><strong>I — Interest &amp; financing:</strong> Income covers the mortgage 1.10 times at your occupancy. A balloon or reset is coming. <span style="color:#8A6A1F">Ask: What happens to the payment if the rate resets?</span></li>
-<li><strong>G — Gaps in occupancy:</strong> The building has to be 87% full just to break even. You're assuming 92%. <span style="color:#8A6A1F">Ask: Does the deal survive half full for 6 months?</span></li>
-</ol>
-</section>
-
 <!-- Login -->
 <section id="login" class="card" style="max-width:560px">
 <h2>Log in to start your free analyses</h2>
@@ -182,7 +169,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(r.status===401&&j.login){logout(true)}return {status:r.status,...j};}
 function msg(el,t,ok){el.textContent=t||'';el.className='msg '+(t?(ok?'ok':'err'):'');}
 function paint(){
-  const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);if($('sample'))$('sample').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
+  const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
   if(!on){$('who').textContent='';try{buyLinks();}catch(e){}return;}
   $('who').textContent=acct.email;
   $('left').textContent=acct.free_left;[...$('prog').children].forEach((b,i)=>b.classList.toggle('used',i>=acct.free_left));
