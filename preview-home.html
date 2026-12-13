@@ -30,7 +30,7 @@ h2{font-size:clamp(28px,3.4vw,42px)}
 p{margin:0}
 .lead{font-size:clamp(17px,1.6vw,19px);color:#DDD6C6}
 .mute{color:#BDB39A}
-.btn{display:inline-block;background:#C9A24A;color:#0B0B0B;font-weight:700;font-size:17px;padding:15px 24px;border-radius:4px;text-decoration:none;text-align:center}
+.btn{display:inline-block;white-space:nowrap;background:#C9A24A;color:#0B0B0B;font-weight:700;font-size:17px;padding:15px 24px;border-radius:4px;text-decoration:none;text-align:center}
 .btn:hover{background:#E2C27A;color:#0B0B0B}
 .tlink{color:#F5F2EB;font-weight:600;text-decoration:underline;text-decoration-color:#C9A24A;text-underline-offset:4px}
 .kicker{font-size:15px;font-weight:700;color:#C9A24A}
@@ -59,7 +59,7 @@ p{margin:0}
  .sec{padding:56px 0}.cols{gap:32px}
  .wrap{padding:0 18px}
 }
-@media (max-width:380px){.brand span{display:none}}
+@media (max-width:440px){.brand span{display:none}.facts b{font-size:20px}}
 /* intro */
 .intro{padding:56px 0 48px}
 .intro .photo{flex:1 1 320px;min-width:0}
@@ -160,6 +160,10 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div><b>$5,200 → $4,000</b><span>projected vs. collected a month</span></div>
 <div><b>$2,345 → $6,350</b><span>property taxes, year 2 to year 3</span></div>
 <div><b>60% → 90% → 50%</b><span>occupancy over the years</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-top:6px">
+<a href="#guide" class="btn" data-cta="home-intro-guide" data-dest="guide-form">Start with the free guide</a>
+<a href="#margin" class="tlink" data-cta="home-intro-margin" data-dest="margin">See the six numbers I check now</a>
 </div>
 </div>
 <div class="photo"><img src="images/building-street.jpg" alt="Street view of my 10-unit building" width="1600" height="1066"></div>
