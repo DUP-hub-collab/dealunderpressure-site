@@ -111,7 +111,8 @@ p{margin:0}
 .band .wrap{position:relative;width:100%;padding-top:72px;padding-bottom:72px}
 .band h2{font-size:clamp(32px,4.6vw,56px);max-width:15em;letter-spacing:-.02em;line-height:1.06}
 footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;font-size:14px;color:#A39A82}
-@media (max-width:860px){.guide-cover{order:2}.guide-cover img{max-width:220px}.fw-cover img{max-width:260px}}
+.m-cover{display:none}
+@media (max-width:860px){.guide-cover,.fw-cover{display:none}.m-cover{display:block;width:100%;max-width:240px;margin:6px auto 4px;border-radius:4px;box-shadow:0 18px 44px rgba(0,0,0,.35)}}
 @media (max-width:440px){.btn{white-space:normal}.hdr .btn{white-space:nowrap}.brand span{display:none}.facts{grid-template-columns:1fr}.facts div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.facts b{font-size:20px}.facts span{text-align:right}}
 </style>
 <!-- Google Analytics (GA4) -->
@@ -178,6 +179,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div class="stack" style="flex:999 1 440px;min-width:0">
 <p class="kicker" style="color:#8A6A1F">Start here. It's free.</p>
 <h2>8 Truths That Can Keep Your Rental Property Deal From Falling Apart</h2>
+<img class="m-cover" src="images/free-guide-cover-v2.jpg" alt="Cover of the free guide" width="480" height="720">
 <p class="mute" style="font-size:18px">This is the short version of what I wish someone had told me before I signed. Eight things I learned the hard way owning my 10-unit, so you don't have to.</p>
 <ul class="mute" style="margin:0;padding-left:22px;font-size:17px;display:flex;flex-direction:column;gap:6px">
 <li>Why your tax bill won't stay where it is (mine went from $2,345 to $6,350)</li>
@@ -248,6 +250,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div class="fw-head stack" style="margin-bottom:36px">
 <p class="kicker">The Complete Framework · $19 founding price</p>
 <h2>Deal Under Pressure: The Complete Framework</h2>
+<img class="m-cover" src="images/framework-cover-v2.jpg" alt="Cover of Deal Under Pressure: The Complete Framework" width="480" height="720">
 <p class="lead">The Framework is the long version. It teaches you to run MARGIN yourself and decide what a weak number means for the price: the deal works, renegotiate, or walk.</p>
 </div>
 <div class="cols">
