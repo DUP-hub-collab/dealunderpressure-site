@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{if(/[?&]signup=1(&|$)/.test(location.search)){window.__dupSignup=true;history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Guide — Deal Under Pressure</title>
@@ -132,8 +133,7 @@ function settle(){[150,600,1200,2200,3500].forEach(function(t){setTimeout(go,t);
 if(location.hash==='#signup'){if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',settle);settle();}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#signup"]');if(!a)return;e.preventDefault();history.replaceState(null,'','#signup');go();setTimeout(go,700);});})();</script>
 <script>
-(function(){try{var u=new URL(location.href);if(u.searchParams.get('signup')!=='1')return;
-u.searchParams.delete('signup');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
+(function(){try{if(!window.__dupSignup)return;window.__dupSignup=false;
 try{gtag('event','guide_signup',{form:'freeguide-embed'});}catch(e){}
 var d=document.getElementById('signupDone');if(d){d.style.display='block';d.scrollIntoView({block:'center'});}}catch(e){}})();
 </script>
