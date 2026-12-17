@@ -53,6 +53,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 <div style="background:#0B0B0B;color:#F5F2EB;border-bottom:1px solid #262218"><div class="wrap" style="padding-top:48px;padding-bottom:44px">
 <h1 style="color:#F5F2EB">Deal Score: check your rental deal in 2 minutes</h1>
 <p style="margin:0;font-size:18px;color:#DDD6C6;max-width:44em">Enter 9 numbers and your loan type from the deal you're looking at. You get a score out of 100, the numbers most likely to break it, and the question to ask the seller about each one. Your first three analyses are free.</p>
+<a class="btn" id="jumpLogin" href="#login" data-cta="dealscore-jump-login" data-dest="#login" style="margin-top:22px;max-width:360px">Try 3 free analyses</a>
 </div></div>
 <main class="wrap" style="padding-top:44px;padding-bottom:80px">
 <!-- Example result (real Deal Score run, Dec 13 2026) -->
@@ -77,7 +78,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 </div>
 </section>
 <!-- Login -->
-<section id="login" class="card" style="max-width:560px">
+<section id="login" class="card" style="max-width:560px;scroll-margin-top:16px">
 <h2>Log in to start your free analyses</h2>
 <p style="margin:0 0 16px;color:var(--mute)">We'll email you a 6-digit code. No password, no payment.</p>
 <div id="stepEmail">
@@ -199,13 +200,14 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta
 {
 const API=/workers\.dev$/.test(location.hostname)?location.origin:"https://dealscore-api.jksolutions19.workers.dev";
 const $=id=>document.getElementById(id);
+const ev=(n,p)=>{try{gtag('event',n,p||{})}catch(e){}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 let token=store.get('ds_token'),acct=null,dealId=null,email=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(r.status===401&&j.login){logout(true)}return {status:r.status,...j};}
 function msg(el,t,ok){el.textContent=t||'';el.className='msg '+(t?(ok?'ok':'err'):'');}
 function paint(){
-  const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
+  const on=!!acct;['trial','analyze','mine'].forEach(i=>$(i).classList.toggle('hide',!on));$('login').classList.toggle('hide',on);if($('jumpLogin'))$('jumpLogin').classList.toggle('hide',on);$('redeem').classList.toggle('hide',!on);
   if(!on){$('who').textContent='';try{buyLinks();}catch(e){}return;}
   $('who').textContent=acct.email;
   $('left').textContent=acct.free_left;[...$('prog').children].forEach((b,i)=>b.classList.toggle('used',i>=acct.free_left));
@@ -223,12 +225,12 @@ function renderDeals(d){$('dealList').innerHTML=d.length?d.map(x=>'<li class="ca
 function logout(silent){if(token&&!silent)api('/api/logout',{});token=null;store.set('ds_token',null);acct=null;dealId=null;email='';
   ['em','code'].forEach(i=>{if($(i))$(i).value='';});if($('codeTo'))$('codeTo').textContent='';msg($('loginMsg'),'');$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');
   if($('result'))$('result').classList.add('hide');if($('dealList'))$('dealList').innerHTML='';document.querySelectorAll('#analyze input').forEach(x=>{x.value='';});paint();}
-async function sendCode(){email=$('em').value.trim()||email;$('sendCode').disabled=true;const r=await api('/api/auth/start',{email});$('sendCode').disabled=false;if(r.ok){$('stepEmail').classList.add('hide');$('stepCode').classList.remove('hide');$('codeTo').textContent='Sent to '+email+'. Check Promotions or Spam if it isn\'t there in a minute.';msg($('loginMsg'),'');$('code').focus();}else msg($('loginMsg'),r.error||'Something went wrong.');}
+async function sendCode(){email=$('em').value.trim()||email;$('sendCode').disabled=true;const r=await api('/api/auth/start',{email});$('sendCode').disabled=false;if(r.ok){ev('dealscore_code_requested');$('stepEmail').classList.add('hide');$('stepCode').classList.remove('hide');$('codeTo').textContent='Sent to '+email+'. Check Promotions or Spam if it isn\'t there in a minute.';msg($('loginMsg'),'');$('code').focus();}else msg($('loginMsg'),r.error||'Something went wrong.');}
 $('sendCode').addEventListener('click',sendCode);
 $('again').addEventListener('click',async()=>{$('code').value='';await sendCode();if(!$('loginMsg').textContent)msg($('loginMsg'),'New code sent.',true);});
 $('em').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendCode();}});
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('verify').click();}});
-$('verify').addEventListener('click',async()=>{const r=await api('/api/auth/verify',{email,code:$('code').value});if(r.token){token=r.token;store.set('ds_token',token);acct=r.account;msg($('loginMsg'),'');paint();refresh();}else msg($('loginMsg'),r.error||'Something went wrong.');});
+$('verify').addEventListener('click',async()=>{const r=await api('/api/auth/verify',{email,code:$('code').value});if(r.token){ev('dealscore_login');token=r.token;store.set('ds_token',token);acct=r.account;msg($('loginMsg'),'');paint();refresh();}else msg($('loginMsg'),r.error||'Something went wrong.');});
 $('resend').addEventListener('click',()=>{$('stepCode').classList.add('hide');$('stepEmail').classList.remove('hide');});
 $('logout').addEventListener('click',()=>logout(false));
 const F=['units','listed','market','collected','occ','taxes','opex','debt','reserves'];
@@ -239,9 +241,9 @@ $('dsf').addEventListener('submit',async e=>{e.preventDefault();
   if(inputs.loan==='cash'&&inputs.debt>0){msg($('runMsg'),'You picked No loan (cash). Enter 0 for the mortgage, or pick your loan type.');return;}
   $('run').disabled=true;const r=await api('/api/score',{label:$('label').value,inputs,deal_id:dealId});$('run').disabled=false;
   if(r.account){acct=r.account;paint();}
-  if(r.status===402){msg($('runMsg'),'You have no analyses left. Choose a package below, then run it again. Your numbers are still here.');$('packages').scrollIntoView({behavior:'smooth'});return;}
+  if(r.status===402){ev('dealscore_out_of_credits');msg($('runMsg'),'You have no analyses left. Choose a package below, then run it again. Your numbers are still here.');$('packages').scrollIntoView({behavior:'smooth'});return;}
   if(r.error){msg($('runMsg'),r.error);return;}
-  msg($('runMsg'),'');setEdit(r.deal_id,r.reruns_left);showResult(r);refresh();});
+  msg($('runMsg'),'');ev('dealscore_analysis_run',{charge_type:r.charged||'unknown'});setEdit(r.deal_id,r.reruns_left);showResult(r);refresh();});
 function showResult(r){const s=r.score;$('resLabel').textContent=$('label').value;$('score').textContent=s;
   const t=s>=80?['Built to hold','#7FAF68']:s>=60?['Solid, with gaps','#C9A24A']:s>=40?['Under pressure','#D08A2E']:['Fragile','#D2604A'];$('tier').textContent=t[0];$('tier').style.color=t[1];
   $('charged').textContent={free:'Used 1 free analysis.',credit:'Used 1 paid analysis.',lifetime:'Lifetime access.',none:'Same property re-run. No analysis used.'}[r.charged]||'';if(r.charged==='none'&&r.reruns_left!=null&&!(acct&&acct.lifetime))$('charged').textContent+=' '+rerunText(r.reruns_left);
